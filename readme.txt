@@ -4,7 +4,7 @@ Tags: setup, cleanup, starter, blocksy
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,9 +36,12 @@ Developers can change the package list with the `fresh_setup_packages` filter an
 
 = Updates =
 
-The plugin updates from GitHub releases of takowebdesign/fresh-install-setup through the WordPress "Update URI" header, so updates show on Dashboard > Updates.
+The plugin updates from GitHub releases of takowebdesign/fresh-install-setup through the WordPress "Update URI" header, so updates show on Dashboard > Updates. Publishing a release with a version tag (v1.2.3) is enough; attaching a zip is optional.
 
 == Changelog ==
+
+= 0.1.1 =
+* Updates now work without an attached zip: GitHub's source zip is used and its folder renamed.
 
 = 0.1.0 =
 * First version.

@@ -4,7 +4,8 @@
  *
  * WordPress asks this class about updates because the plugin header has
  * "Update URI: https://github.com/takowebdesign/fresh-install-setup". A release counts when
- * its tag is a version number (for example v0.2.0) and it has an asset named fresh-install-setup.zip.
+ * its tag is a version number (for example v0.2.0). An attached fresh-install-setup.zip is used if
+ * present; otherwise GitHub's source zip is used and its folder is renamed on install.
  * Updates then show on Dashboard > Updates like any other plugin.
  *
  * @package FreshInstallSetup
@@ -26,6 +27,37 @@ class Fresh_Setup_Updater {
 	 */
 	public static function init() {
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check' ), 10, 3 );
+		add_filter( 'upgrader_source_selection', array( __CLASS__, 'fix_folder_name' ), 10, 4 );
+	}
+
+	/**
+	 * GitHub's source zip unpacks to "owner-repo-<commit>/". Rename it to the plugin's folder
+	 * so that an update replaces the installed copy instead of adding a second one.
+	 *
+	 * @param string|WP_Error $source        Unpacked folder.
+	 * @param string          $remote_source Parent folder.
+	 * @param WP_Upgrader     $upgrader      Upgrader.
+	 * @param array           $hook_extra    Extra data; holds 'plugin' on plugin updates.
+	 * @return string|WP_Error
+	 */
+	public static function fix_folder_name( $source, $remote_source, $upgrader, $hook_extra = array() ) {
+		global $wp_filesystem;
+
+		$basename = plugin_basename( FRESH_SETUP_FILE );
+		if ( is_wp_error( $source ) || empty( $hook_extra['plugin'] ) || $basename !== $hook_extra['plugin'] || ! $wp_filesystem ) {
+			return $source;
+		}
+
+		$wanted = trailingslashit( $remote_source ) . dirname( $basename ) . '/';
+		if ( untrailingslashit( $source ) === untrailingslashit( $wanted ) ) {
+			return $source;
+		}
+
+		if ( ! $wp_filesystem->move( untrailingslashit( $source ), untrailingslashit( $wanted ), true ) ) {
+			return new WP_Error( 'fresh_setup_rename_failed', __( 'Could not rename the downloaded plugin folder.', 'fresh-install-setup' ) );
+		}
+
+		return $wanted;
 	}
 
 	/**
@@ -79,16 +111,21 @@ class Fresh_Setup_Updater {
 			$data    = json_decode( wp_remote_retrieve_body( $response ), true );
 			$version = is_array( $data ) && isset( $data['tag_name'] ) ? ltrim( (string) $data['tag_name'], 'vV' ) : '';
 
-			if ( preg_match( '/^\d+\.\d+(\.\d+)?$/', $version ) && ! empty( $data['assets'] ) ) {
-				foreach ( (array) $data['assets'] as $asset ) {
+			if ( preg_match( '/^\d+\.\d+(\.\d+)?$/', $version ) ) {
+				// Prefer an attached fresh-install-setup.zip; otherwise use GitHub's source zip.
+				$package = isset( $data['zipball_url'] ) ? (string) $data['zipball_url'] : '';
+				foreach ( isset( $data['assets'] ) ? (array) $data['assets'] : array() as $asset ) {
 					if ( isset( $asset['name'], $asset['browser_download_url'] ) && self::ASSET === $asset['name'] ) {
-						$release = array(
-							'version' => $version,
-							'url'     => isset( $data['html_url'] ) ? esc_url_raw( (string) $data['html_url'] ) : '',
-							'package' => esc_url_raw( (string) $asset['browser_download_url'] ),
-						);
+						$package = (string) $asset['browser_download_url'];
 						break;
 					}
+				}
+				if ( '' !== $package ) {
+					$release = array(
+						'version' => $version,
+						'url'     => isset( $data['html_url'] ) ? esc_url_raw( (string) $data['html_url'] ) : '',
+						'package' => esc_url_raw( $package ),
+					);
 				}
 			}
 		}
