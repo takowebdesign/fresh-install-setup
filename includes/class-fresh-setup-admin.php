@@ -94,13 +94,14 @@ class Fresh_Setup_Admin {
 		endif;
 		?>
 		<p>
-			<?php esc_html_e( 'Free packages download from WordPress.org. For paid packages, download the zip from your account with the vendor and choose it here. Uploading a newer zip for an installed package updates it.', 'fresh-install-setup' ); ?>
+			<?php esc_html_e( 'Tick the free packages and click the blue button to install them from WordPress.org. Paid packages install one at a time: download the zip from your account with the vendor, choose it in its row and click the button next to it. Uploading a newer zip for an installed package updates it. You can come back and install the rest at any time.', 'fresh-install-setup' ); ?>
 			<?php
 			/* translators: %s: maximum upload size, e.g. 64 MB. */
 			printf( esc_html__( 'Maximum upload size on this server: %s.', 'fresh-install-setup' ), esc_html( size_format( wp_max_upload_size() ) ) );
 			?>
 		</p>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+		<?php $upload_forms = array(); ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="fresh_setup_install" />
 			<?php wp_nonce_field( 'fresh_setup_install', 'fresh_setup_install_nonce' ); ?>
 			<table class="widefat striped" style="max-width:960px">
@@ -145,7 +146,14 @@ class Fresh_Setup_Admin {
 									printf( esc_html__( 'Zip file for %s', 'fresh-install-setup' ), esc_html( $package['label'] ) );
 									?>
 								</label>
-								<input type="file" id="<?php echo esc_attr( $field ); ?>" name="<?php echo esc_attr( $field ); ?>" accept=".zip,application/zip" />
+								<?php
+								$form_id             = 'fresh-setup-upload-form-' . $id;
+								$upload_forms[ $id ] = $form_id;
+								?>
+								<input type="file" id="<?php echo esc_attr( $field ); ?>" name="<?php echo esc_attr( $field ); ?>" form="<?php echo esc_attr( $form_id ); ?>" accept=".zip,application/zip" required="required" />
+								<button type="submit" class="button" form="<?php echo esc_attr( $form_id ); ?>">
+									<?php $status['installed'] ? esc_html_e( 'Upload and update', 'fresh-install-setup' ) : esc_html_e( 'Upload and install', 'fresh-install-setup' ); ?>
+								</button>
 								<?php if ( ! empty( $package['url'] ) ) : ?>
 									<br /><a href="<?php echo esc_url( $package['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get the zip', 'fresh-install-setup' ); ?></a>
 								<?php endif; ?>
@@ -161,9 +169,22 @@ class Fresh_Setup_Admin {
 					<?php esc_html_e( 'Activate after installing (Blocksy becomes the active theme)', 'fresh-install-setup' ); ?>
 				</label>
 			</p>
-			<?php submit_button( __( 'Install selected', 'fresh-install-setup' ), 'primary', 'fresh_setup_install_submit', false ); ?>
+			<?php submit_button( __( 'Install selected from WordPress.org', 'fresh-install-setup' ), 'primary', 'fresh_setup_install_submit', false ); ?>
 		</form>
 		<?php
+		// One small form per uploaded package, so each zip installs on its own, in any order.
+		// The file input and button in the table belong to these forms through their form attribute.
+		foreach ( $upload_forms as $id => $form_id ) :
+			?>
+			<form id="<?php echo esc_attr( $form_id ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+				<input type="hidden" name="action" value="fresh_setup_install" />
+				<input type="hidden" name="fresh_setup_upload_only" value="<?php echo esc_attr( $id ); ?>" />
+				<input type="hidden" name="fresh_setup_activate" value="1" />
+				<input type="hidden" name="fresh_setup_install_nonce" value="<?php echo esc_attr( wp_create_nonce( 'fresh_setup_install' ) ); ?>" />
+				<?php wp_referer_field(); ?>
+			</form>
+			<?php
+		endforeach;
 	}
 
 	/**
@@ -243,11 +264,16 @@ class Fresh_Setup_Admin {
 
 		self::extend_time_limit();
 
-		$selected = isset( $_POST['fresh_setup_packages'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['fresh_setup_packages'] ) ) : array();
-		$activate = ! empty( $_POST['fresh_setup_activate'] );
-		$log      = array();
+		$selected    = isset( $_POST['fresh_setup_packages'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['fresh_setup_packages'] ) ) : array();
+		$upload_only = isset( $_POST['fresh_setup_upload_only'] ) ? sanitize_key( wp_unslash( $_POST['fresh_setup_upload_only'] ) ) : '';
+		$activate    = ! empty( $_POST['fresh_setup_activate'] );
+		$log         = array();
 
 		foreach ( Fresh_Setup_Packages::get() as $id => $package ) {
+			// A row's upload button sends only that package.
+			if ( '' !== $upload_only && $id !== $upload_only ) {
+				continue;
+			}
 			if ( 'wporg' === $package['source'] ) {
 				if ( in_array( $id, $selected, true ) ) {
 					$log = array_merge( $log, Fresh_Setup_Installer::install_from_wporg( $package, $activate ) );
@@ -260,8 +286,9 @@ class Fresh_Setup_Admin {
 			if ( empty( $_FILES[ $field ]['name'] ) ) {
 				continue;
 			}
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- File array: name is sanitized, tmp_name is checked with is_uploaded_file().
-			$file = wp_unslash( $_FILES[ $field ] );
+			// $_FILES is not slashed; unslashing it would break Windows temp paths such as C:\Windows\Temp\php1.tmp.
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- File array: name is sanitized, tmp_name is checked with is_uploaded_file().
+			$file = $_FILES[ $field ];
 			$log  = array_merge( $log, Fresh_Setup_Installer::install_from_upload( $package, (array) $file, $activate ) );
 		}
 
