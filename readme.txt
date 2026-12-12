@@ -4,7 +4,7 @@ Tags: setup, cleanup, starter, blocksy
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Go to Tools > Fresh Install Setup.
 Step 1 installs and activates:
 
 * Blocksy theme and Blocksy Companion, SEOPress and Site Kit by Google, downloaded from WordPress.org.
-* ACPT Pro, SEOPress PRO, Novamira and Novamira Pro, from zip files you download from each vendor. Each one has its own upload button, so you can install them one at a time and come back for the rest later. Uploading a newer zip updates an installed copy.
+* ACPT Pro, SEOPress PRO, Novamira and Novamira Pro, from zip files you download from each vendor. Choose the zips and click "Upload Plugins from Your PC" to install them all at once, or use a row's own button to install one at a time and come back for the rest later. Uploading a newer zip updates an installed copy.
 
 Step 2 shows exactly what will be deleted, then permanently deletes the selected groups after you type DELETE:
 
@@ -39,6 +39,9 @@ Developers can change the package list with the `fresh_setup_packages` filter an
 The plugin updates from GitHub releases of takowebdesign/fresh-install-setup through the WordPress "Update URI" header, so updates show on Dashboard > Updates. Publishing a release with a version tag (v1.2.3) is enough; attaching a zip is optional.
 
 == Changelog ==
+
+= 0.3.0 =
+* New "Upload Plugins from Your PC" button installs all chosen zips at once.
 
 = 0.2.0 =
 * Each paid package now has its own upload button, so packages can be installed one at a time, in any order, on later visits.

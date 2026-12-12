@@ -94,13 +94,13 @@ class Fresh_Setup_Admin {
 		endif;
 		?>
 		<p>
-			<?php esc_html_e( 'Tick the free packages and click the blue button to install them from WordPress.org. Paid packages install one at a time: download the zip from your account with the vendor, choose it in its row and click the button next to it. Uploading a newer zip for an installed package updates it. You can come back and install the rest at any time.', 'fresh-install-setup' ); ?>
+			<?php esc_html_e( 'Tick the free packages and click the blue button to install them from WordPress.org. For paid packages, download the zips from your accounts with the vendors and choose them in their rows. Then click \'Upload Plugins from Your PC\' to install all chosen zips at once, or a row\'s own button to install just that one. Uploading a newer zip for an installed package updates it. You can come back and install the rest at any time.', 'fresh-install-setup' ); ?>
 			<?php
 			/* translators: %s: maximum upload size, e.g. 64 MB. */
 			printf( esc_html__( 'Maximum upload size on this server: %s.', 'fresh-install-setup' ), esc_html( size_format( wp_max_upload_size() ) ) );
 			?>
 		</p>
-		<?php $upload_forms = array(); ?>
+		<?php $has_uploads = false; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="fresh_setup_install" />
 			<?php wp_nonce_field( 'fresh_setup_install', 'fresh_setup_install_nonce' ); ?>
@@ -146,12 +146,9 @@ class Fresh_Setup_Admin {
 									printf( esc_html__( 'Zip file for %s', 'fresh-install-setup' ), esc_html( $package['label'] ) );
 									?>
 								</label>
-								<?php
-								$form_id             = 'fresh-setup-upload-form-' . $id;
-								$upload_forms[ $id ] = $form_id;
-								?>
-								<input type="file" id="<?php echo esc_attr( $field ); ?>" name="<?php echo esc_attr( $field ); ?>" form="<?php echo esc_attr( $form_id ); ?>" accept=".zip,application/zip" required="required" />
-								<button type="submit" class="button" form="<?php echo esc_attr( $form_id ); ?>">
+								<?php $has_uploads = true; ?>
+								<input type="file" id="<?php echo esc_attr( $field ); ?>" name="<?php echo esc_attr( $field ); ?>" form="fresh-setup-upload-form" accept=".zip,application/zip" />
+								<button type="submit" class="button" form="fresh-setup-upload-form" name="fresh_setup_upload_only" value="<?php echo esc_attr( $id ); ?>">
 									<?php $status['installed'] ? esc_html_e( 'Upload and update', 'fresh-install-setup' ) : esc_html_e( 'Upload and install', 'fresh-install-setup' ); ?>
 								</button>
 								<?php if ( ! empty( $package['url'] ) ) : ?>
@@ -170,21 +167,24 @@ class Fresh_Setup_Admin {
 				</label>
 			</p>
 			<?php submit_button( __( 'Install selected from WordPress.org', 'fresh-install-setup' ), 'primary', 'fresh_setup_install_submit', false ); ?>
+			<?php if ( $has_uploads ) : ?>
+				<button type="submit" class="button button-primary" form="fresh-setup-upload-form"><?php esc_html_e( 'Upload Plugins from Your PC', 'fresh-install-setup' ); ?></button>
+			<?php endif; ?>
 		</form>
 		<?php
-		// One small form per uploaded package, so each zip installs on its own, in any order.
-		// The file input and button in the table belong to these forms through their form attribute.
-		foreach ( $upload_forms as $id => $form_id ) :
+		// The file inputs and upload buttons in the table belong to this form through their form attribute.
+		// "Upload Plugins from Your PC" sends every chosen zip; a row's button sends only that row's zip.
+		if ( $has_uploads ) :
 			?>
-			<form id="<?php echo esc_attr( $form_id ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+			<form id="fresh-setup-upload-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
 				<input type="hidden" name="action" value="fresh_setup_install" />
-				<input type="hidden" name="fresh_setup_upload_only" value="<?php echo esc_attr( $id ); ?>" />
+				<input type="hidden" name="fresh_setup_uploads" value="1" />
 				<input type="hidden" name="fresh_setup_activate" value="1" />
 				<input type="hidden" name="fresh_setup_install_nonce" value="<?php echo esc_attr( wp_create_nonce( 'fresh_setup_install' ) ); ?>" />
 				<?php wp_referer_field(); ?>
 			</form>
 			<?php
-		endforeach;
+		endif;
 	}
 
 	/**
