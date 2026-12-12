@@ -28,6 +28,79 @@ class Fresh_Setup_Updater {
 	public static function init() {
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check' ), 10, 3 );
 		add_filter( 'upgrader_source_selection', array( __CLASS__, 'fix_folder_name' ), 10, 4 );
+		add_filter( 'plugin_row_meta', array( __CLASS__, 'row_meta' ), 10, 2 );
+		add_action( 'admin_post_fresh_setup_check_updates', array( __CLASS__, 'handle_check' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'check_notice' ) );
+	}
+
+	/**
+	 * Adds "Check for updates" to the plugin's row on the Plugins screen.
+	 *
+	 * @param string[] $meta Row links.
+	 * @param string   $file Plugin file.
+	 * @return string[]
+	 */
+	public static function row_meta( $meta, $file ) {
+		if ( plugin_basename( FRESH_SETUP_FILE ) !== $file || ! current_user_can( 'update_plugins' ) ) {
+			return $meta;
+		}
+
+		$url    = wp_nonce_url( admin_url( 'admin-post.php?action=fresh_setup_check_updates' ), 'fresh_setup_check_updates' );
+		$meta[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'fresh-install-setup' ) . '</a>';
+		return $meta;
+	}
+
+	/**
+	 * Asks GitHub for the latest release right away, then returns to the Plugins screen.
+	 */
+	public static function handle_check() {
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die( esc_html__( 'You are not allowed to update plugins.', 'fresh-install-setup' ), 403 );
+		}
+		check_admin_referer( 'fresh_setup_check_updates' );
+
+		delete_site_transient( self::TRANSIENT );
+		delete_site_transient( 'update_plugins' );
+		wp_update_plugins();
+
+		$release = self::latest_release();
+		if ( empty( $release ) ) {
+			$result = array(
+				'type'    => 'error',
+				'message' => __( 'Fresh Install Setup: could not reach GitHub to check for updates. Try again later.', 'fresh-install-setup' ),
+			);
+		} elseif ( version_compare( $release['version'], FRESH_SETUP_VERSION, '>' ) ) {
+			$result = array(
+				'type'    => 'warning',
+				/* translators: 1: new version, 2: installed version. */
+				'message' => sprintf( __( 'Fresh Install Setup: version %1$s is available (you have %2$s). Click "update now" in its row.', 'fresh-install-setup' ), $release['version'], FRESH_SETUP_VERSION ),
+			);
+		} else {
+			$result = array(
+				'type'    => 'success',
+				/* translators: %s: installed version. */
+				'message' => sprintf( __( 'Fresh Install Setup is up to date (version %s).', 'fresh-install-setup' ), FRESH_SETUP_VERSION ),
+			);
+		}
+
+		set_transient( 'fresh_setup_update_check_' . get_current_user_id(), $result, 5 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'plugins.php' ) );
+		exit;
+	}
+
+	/**
+	 * Shows the result of "Check for updates" once.
+	 */
+	public static function check_notice() {
+		$key    = 'fresh_setup_update_check_' . get_current_user_id();
+		$result = get_transient( $key );
+		if ( ! is_array( $result ) || empty( $result['message'] ) ) {
+			return;
+		}
+		delete_transient( $key );
+
+		$type = in_array( $result['type'], array( 'success', 'warning', 'error' ), true ) ? $result['type'] : 'info';
+		echo '<div class="notice notice-' . esc_attr( $type ) . ' is-dismissible"><p>' . esc_html( $result['message'] ) . '</p></div>';
 	}
 
 	/**

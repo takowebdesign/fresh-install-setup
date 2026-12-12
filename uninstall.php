@@ -13,4 +13,5 @@ delete_site_transient( 'fresh_setup_latest_release' );
 
 foreach ( get_users( array( 'fields' => 'ID' ) ) as $fresh_setup_user_id ) {
 	delete_transient( 'fresh_setup_log_' . $fresh_setup_user_id );
+	delete_transient( 'fresh_setup_update_check_' . $fresh_setup_user_id );
 }
