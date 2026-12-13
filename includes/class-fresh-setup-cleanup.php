@@ -63,7 +63,7 @@ class Fresh_Setup_Cleanup {
 				'cap'     => 'moderate_comments',
 			),
 			'themes'   => array(
-				'label'   => __( 'Inactive themes (the active theme, its parent and Blocksy are kept)', 'fresh-install-setup' ),
+				'label'   => __( 'Inactive themes (the active theme, its parent and themes in your list are kept)', 'fresh-install-setup' ),
 				'items'   => self::removable_themes(),
 				'checked' => true,
 				'cap'     => 'delete_themes',

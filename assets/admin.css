@@ -1,0 +1,38 @@
+/* Tools > Fresh Install Setup */
+#fresh-setup-step1 .fresh-setup-table,
+#fresh-setup-step1 .fresh-setup-search,
+#fresh-setup-step1 .fresh-setup-log {
+	max-width: 960px;
+}
+
+#fresh-setup-step1 .fresh-setup-search {
+	margin: 0 0 1em;
+}
+
+#fresh-setup-step1 .fresh-setup-results {
+	margin: 0.5em 0 0;
+	max-height: 360px;
+	overflow-y: auto;
+}
+
+#fresh-setup-step1 .fresh-setup-results li {
+	padding: 6px 0;
+	border-bottom: 1px solid #dcdcde;
+}
+
+#fresh-setup-step1 .fresh-setup-results li:empty {
+	display: none;
+}
+
+#fresh-setup-step1 .fresh-setup-meta,
+#fresh-setup-step1 .fresh-setup-desc {
+	color: #646970;
+}
+
+#fresh-setup-step1 .fresh-setup-desc {
+	margin: 2px 0 0;
+}
+
+#fresh-setup-step1 .fresh-setup-log .notice {
+	margin: 4px 0;
+}

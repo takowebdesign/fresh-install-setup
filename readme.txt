@@ -4,7 +4,7 @@ Tags: setup, cleanup, starter, blocksy
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,18 +14,18 @@ Removes the demo content from a fresh WordPress install and installs your standa
 
 Go to Tools > Fresh Install Setup.
 
-Step 1 installs and activates:
+Step 1 installs and activates themes and plugins:
 
-* Blocksy theme and Blocksy Companion, SEOPress and Site Kit by Google, downloaded from WordPress.org.
-* ACPT Pro, SEOPress PRO, Novamira and Novamira Pro, from zip files you download from each vendor. Choose the zips and click "Upload Plugins from Your PC" to install them all at once, or use a row's own button to install one at a time and come back for the rest later. Uploading a newer zip updates an installed copy.
+* From WordPress.org: search for plugins or themes and add them to a list. The list starts with Blocksy, Blocksy Companion, SEOPress and Site Kit by Google, and you can save your own list as the default. Items install one at a time, so the list can be any length.
+* From your PC: choose one or more theme or plugin zips, for example ACPT Pro, SEOPress PRO, Novamira and Novamira Pro, and click "Upload Plugins from Your PC". Each zip installs in its own request; theme zips are recognised automatically. Uploading a newer zip updates an installed copy. Enter license keys in each Pro plugin's own License screen afterwards.
 
 Step 2 shows exactly what will be deleted, then permanently deletes the selected groups after you type DELETE:
 
 * Posts, pages (including the draft Privacy Policy), media files and comments.
-* Inactive themes. The active theme, its parent theme and Blocksy are always kept.
+* Inactive themes. The active theme, its parent theme and themes in your list are always kept.
 * Optional, off by default: the inactive Hello Dolly and Akismet plugins.
 
-Developers can change the package list with the `fresh_setup_packages` filter and the cleanup groups with `fresh_setup_cleanup_plan`.
+Developers can change the starting list with the `fresh_setup_default_list` filter, the paid-product links with `fresh_setup_known_products`, and the cleanup groups with `fresh_setup_cleanup_plan`.
 
 = Security =
 
@@ -39,6 +39,12 @@ Developers can change the package list with the `fresh_setup_packages` filter an
 The plugin updates from GitHub releases of takowebdesign/fresh-install-setup through the WordPress "Update URI" header, so updates show on Dashboard > Updates. The "Check for updates" link in the plugin's row on the Plugins screen checks right away. Publishing a release with a version tag (v1.2.3) is enough; attaching a zip is optional.
 
 == Changelog ==
+
+= 0.5.0 =
+* Search WordPress.org for any plugin or theme and build your own install list; save it as your default.
+* Items install one at a time with progress, so there is no limit on how many.
+* Upload any number of theme or plugin zips at once; theme zips are detected automatically.
+* Fixed: a failed install could end in a PHP error instead of showing the reason.
 
 = 0.4.0 =
 * New "Check for updates" link on the Plugins screen checks GitHub right away.

@@ -1,6 +1,6 @@
 <?php
 /**
- * The list of themes and plugins the setup installs.
+ * The saved default list of WordPress.org themes and plugins, and the known paid products.
  *
  * @package FreshInstallSetup
  */
@@ -8,103 +8,176 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Package registry.
+ * Package lists.
  */
 class Fresh_Setup_Packages {
 
+	const OPTION   = 'fresh_setup_default_list';
+	const MAX_LIST = 50;
+
 	/**
-	 * Returns the packages, in install order.
+	 * The list a new install starts with, until the admin saves their own.
 	 *
-	 * Each package has:
-	 * - label:       Name shown in the admin screen.
-	 * - type:        'theme' or 'plugin'.
-	 * - source:      'wporg' (downloaded from WordPress.org) or 'upload' (zip uploaded by the admin).
-	 * - slug:        WordPress.org slug (wporg packages only).
-	 * - plugin_name: Exact "Plugin Name" header, used to detect an uploaded plugin that is already installed.
-	 * - url:         Where to get the zip (upload packages only).
-	 *
-	 * Free plugins come before their Pro add-ons so that the add-on can find its base plugin on activation.
-	 *
-	 * @return array<string, array<string, string>>
+	 * @return array[]
 	 */
-	public static function get() {
-		$packages = array(
-			'blocksy'           => array(
-				'label'  => 'Blocksy (theme)',
-				'type'   => 'theme',
-				'source' => 'wporg',
-				'slug'   => 'blocksy',
+	public static function defaults() {
+		$list = array(
+			array(
+				'type' => 'theme',
+				'slug' => 'blocksy',
+				'name' => 'Blocksy',
 			),
-			'blocksy_companion' => array(
-				'label'  => 'Blocksy Companion',
-				'type'   => 'plugin',
-				'source' => 'wporg',
-				'slug'   => 'blocksy-companion',
+			array(
+				'type' => 'plugin',
+				'slug' => 'blocksy-companion',
+				'name' => 'Blocksy Companion',
 			),
-			'acpt_pro'          => array(
-				'label'       => 'ACPT Pro',
-				'type'        => 'plugin',
-				'source'      => 'upload',
-				'plugin_name' => 'ACPT',
-				'url'         => 'https://acpt.io/',
+			array(
+				'type' => 'plugin',
+				'slug' => 'wp-seopress',
+				'name' => 'SEOPress',
 			),
-			'seopress'          => array(
-				'label'  => 'SEOPress',
-				'type'   => 'plugin',
-				'source' => 'wporg',
-				'slug'   => 'wp-seopress',
-			),
-			'seopress_pro'      => array(
-				'label'       => 'SEOPress PRO',
-				'type'        => 'plugin',
-				'source'      => 'upload',
-				'plugin_name' => 'SEOPress PRO',
-				'url'         => 'https://www.seopress.org/account/',
-			),
-			'novamira'          => array(
-				'label'       => 'Novamira',
-				'type'        => 'plugin',
-				'source'      => 'upload',
-				'plugin_name' => 'Novamira',
-				'url'         => 'https://novamira.ai/download/',
-			),
-			'novamira_pro'      => array(
-				'label'       => 'Novamira Pro',
-				'type'        => 'plugin',
-				'source'      => 'upload',
-				'plugin_name' => 'Novamira Pro',
-				'url'         => 'https://novamira.ai/pro/',
-			),
-			'site_kit'          => array(
-				'label'  => 'Site Kit by Google',
-				'type'   => 'plugin',
-				'source' => 'wporg',
-				'slug'   => 'google-site-kit',
+			array(
+				'type' => 'plugin',
+				'slug' => 'google-site-kit',
+				'name' => 'Site Kit by Google',
 			),
 		);
 
 		/**
-		 * Filters the packages the setup installs.
+		 * Filters the default list used until the admin saves their own.
 		 *
-		 * @param array $packages Packages keyed by ID, in install order.
+		 * @param array[] $list Items with type ('plugin' or 'theme'), slug and name.
 		 */
-		$packages = apply_filters( 'fresh_setup_packages', $packages );
-
-		return is_array( $packages ) ? $packages : array();
+		return apply_filters( 'fresh_setup_default_list', $list );
 	}
 
 	/**
-	 * Theme slugs in the package list. The cleanup never deletes these.
+	 * The saved list, or the defaults.
+	 *
+	 * @return array[]
+	 */
+	public static function get_list() {
+		$list = get_option( self::OPTION, null );
+		return self::sanitize_list( is_array( $list ) ? $list : self::defaults() );
+	}
+
+	/**
+	 * Saves the default list.
+	 *
+	 * @param array $items Items.
+	 * @return array[] The saved, sanitized list.
+	 */
+	public static function save_list( $items ) {
+		$items = self::sanitize_list( $items );
+		update_option( self::OPTION, $items, false );
+		return $items;
+	}
+
+	/**
+	 * Keeps only valid, unique items.
+	 *
+	 * @param mixed $items Items.
+	 * @return array[]
+	 */
+	public static function sanitize_list( $items ) {
+		$clean = array();
+		$seen  = array();
+
+		foreach ( (array) $items as $item ) {
+			if ( ! is_array( $item ) || empty( $item['type'] ) || empty( $item['slug'] ) ) {
+				continue;
+			}
+			$type = 'theme' === $item['type'] ? 'theme' : 'plugin';
+			$slug = sanitize_key( $item['slug'] );
+			$name = isset( $item['name'] ) ? sanitize_text_field( $item['name'] ) : $slug;
+
+			if ( '' === $slug || isset( $seen[ $type . ':' . $slug ] ) ) {
+				continue;
+			}
+			$seen[ $type . ':' . $slug ] = true;
+			$clean[]                     = array(
+				'type' => $type,
+				'slug' => $slug,
+				'name' => '' !== $name ? $name : $slug,
+			);
+
+			if ( count( $clean ) >= self::MAX_LIST ) {
+				break;
+			}
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * Turns a list item into a package for Fresh_Setup_Installer.
+	 *
+	 * @param string $type 'plugin' or 'theme'.
+	 * @param string $slug WordPress.org slug.
+	 * @param string $name Display name.
+	 * @return array
+	 */
+	public static function wporg_package( $type, $slug, $name = '' ) {
+		return array(
+			'label'  => '' !== $name ? $name : $slug,
+			'type'   => 'theme' === $type ? 'theme' : 'plugin',
+			'source' => 'wporg',
+			'slug'   => sanitize_key( $slug ),
+		);
+	}
+
+	/**
+	 * Theme slugs in the default list. The cleanup never deletes these.
 	 *
 	 * @return string[]
 	 */
 	public static function theme_slugs() {
 		$slugs = array();
-		foreach ( self::get() as $package ) {
-			if ( 'theme' === $package['type'] && ! empty( $package['slug'] ) ) {
-				$slugs[] = $package['slug'];
+		foreach ( self::get_list() as $item ) {
+			if ( 'theme' === $item['type'] ) {
+				$slugs[] = $item['slug'];
 			}
 		}
 		return $slugs;
+	}
+
+	/**
+	 * Paid products: where to download the zip, and where to enter the license after installing.
+	 *
+	 * Keyed by the exact "Plugin Name" header. A license URL is relative to wp-admin/.
+	 *
+	 * @return array<string, array{label: string, zip: string, license: string}>
+	 */
+	public static function known_products() {
+		$products = array(
+			'ACPT'         => array(
+				'label'   => 'ACPT Pro',
+				'zip'     => 'https://acpt.io/',
+				'license' => '',
+			),
+			'SEOPress PRO' => array(
+				'label'   => 'SEOPress PRO',
+				'zip'     => 'https://www.seopress.org/account/',
+				'license' => 'admin.php?page=seopress-license',
+			),
+			'Novamira'     => array(
+				'label'   => 'Novamira',
+				'zip'     => 'https://novamira.ai/download/',
+				'license' => '',
+			),
+			'Novamira Pro' => array(
+				'label'   => 'Novamira Pro',
+				'zip'     => 'https://novamira.ai/pro/',
+				'license' => '',
+			),
+		);
+
+		/**
+		 * Filters the known paid products.
+		 *
+		 * @param array $products Products keyed by their exact Plugin Name header.
+		 */
+		return apply_filters( 'fresh_setup_known_products', $products );
 	}
 }

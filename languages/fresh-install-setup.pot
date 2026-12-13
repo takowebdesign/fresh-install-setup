@@ -2,23 +2,23 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fresh Install Setup 0.4.0\n"
+"Project-Id-Version: Fresh Install Setup 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fresh-install-setup\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T11:59:54+00:00\n"
+"POT-Creation-Date: 2026-12-13T09:26:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: fresh-install-setup\n"
 
 #. Plugin Name of the plugin
 #: fresh-install-setup.php
-#: includes/class-fresh-setup-admin.php:33
-#: includes/class-fresh-setup-admin.php:34
 #: includes/class-fresh-setup-admin.php:62
+#: includes/class-fresh-setup-admin.php:63
+#: includes/class-fresh-setup-admin.php:91
 msgid "Fresh Install Setup"
 msgstr ""
 
@@ -42,157 +42,217 @@ msgstr ""
 msgid "https://takowebdesign.fi/"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:49
+#: includes/class-fresh-setup-admin.php:78
 msgid "Open setup"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:58
+#: includes/class-fresh-setup-admin.php:87
 msgid "You are not allowed to use this screen."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:67
-#: includes/class-fresh-setup-admin.php:318
+#: includes/class-fresh-setup-admin.php:96
+#: includes/class-fresh-setup-admin.php:289
+#: includes/class-fresh-setup-ajax.php:210
 msgid "Multisite networks are not supported yet."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:72
+#: includes/class-fresh-setup-admin.php:101
 msgid "WordPress cannot write files directly on this server (it asks for FTP details). Installing and deleting themes and plugins is disabled."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:75
-msgid "Run step 1 first, so that Blocksy is active before step 2 removes the other themes."
+#: includes/class-fresh-setup-admin.php:104
+msgid "Run step 1 first, so that your theme is installed and active before step 2 removes the other themes."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:89
+#: includes/class-fresh-setup-admin.php:118
 msgid "Step 1: Install themes and plugins"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:91
-#: includes/class-fresh-setup-admin.php:257
+#: includes/class-fresh-setup-admin.php:120
 msgid "You are not allowed to install themes and plugins."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:97
-msgid "Tick the free packages and click the blue button to install them from WordPress.org. For paid packages, download the zips from your accounts with the vendors and choose them in their rows. Then click 'Upload Plugins from Your PC' to install all chosen zips at once, or a row's own button to install just that one. Uploading a newer zip for an installed package updates it. You can come back and install the rest at any time."
-msgstr ""
-
-#. translators: %s: maximum upload size, e.g. 64 MB.
-#: includes/class-fresh-setup-admin.php:100
-#, php-format
-msgid "Maximum upload size on this server: %s."
-msgstr ""
-
-#: includes/class-fresh-setup-admin.php:110
-msgid "Package"
-msgstr ""
-
-#: includes/class-fresh-setup-admin.php:111
-msgid "Status"
-msgstr ""
-
-#: includes/class-fresh-setup-admin.php:112
-msgid "Install"
-msgstr ""
-
-#. translators: %s: version number.
-#: includes/class-fresh-setup-admin.php:127
-#, php-format
-msgid "Active (version %s)"
-msgstr ""
-
-#. translators: %s: version number.
-#: includes/class-fresh-setup-admin.php:130
-#, php-format
-msgid "Installed, not active (version %s)"
-msgstr ""
-
-#: includes/class-fresh-setup-admin.php:132
-msgid "Not installed"
-msgstr ""
-
-#: includes/class-fresh-setup-admin.php:140
+#: includes/class-fresh-setup-admin.php:126
 msgid "From WordPress.org"
 msgstr ""
 
-#. translators: %s: package name.
+#: includes/class-fresh-setup-admin.php:127
+msgid "Search for plugins or themes and add them to the list. Items install one at a time, so the list can be as long as you like. Save the list to have it ready next time."
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:130
+msgid "Search for"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:132
+msgid "Plugins"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:133
+msgid "Themes"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:135
+#: includes/class-fresh-setup-admin.php:136
+msgid "Search WordPress.org"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:137
+msgid "Search"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:144
+msgid "Name"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:145
+msgid "Type"
+msgstr ""
+
 #: includes/class-fresh-setup-admin.php:146
-#, php-format
-msgid "Zip file for %s"
+msgid "Status"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:152
-msgid "Upload and update"
-msgstr ""
-
-#: includes/class-fresh-setup-admin.php:152
-msgid "Upload and install"
+#: includes/class-fresh-setup-admin.php:147
+#: includes/class-fresh-setup-admin.php:157
+#: assets/admin.js:119
+msgid "Remove"
 msgstr ""
 
 #: includes/class-fresh-setup-admin.php:155
-msgid "Get the zip"
+#: assets/admin.js:109
+msgid "Theme"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:155
+#: assets/admin.js:109
+msgid "Plugin"
 msgstr ""
 
 #: includes/class-fresh-setup-admin.php:166
-msgid "Activate after installing (Blocksy becomes the active theme)"
+msgid "Activate after installing (an installed theme becomes the active theme)"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:169
-msgid "Install selected from WordPress.org"
+#: includes/class-fresh-setup-admin.php:170
+msgid "Install list from WordPress.org"
 msgstr ""
 
 #: includes/class-fresh-setup-admin.php:171
+msgid "Save as my default list"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:174
+msgid "From your PC"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:176
+msgid "Choose one or more theme or plugin zips, for example the Pro versions you bought. Each zip is installed on its own. Uploading a newer zip of an installed plugin updates it."
+msgstr ""
+
+#. translators: %s: maximum upload size, e.g. 64 MB.
+#: includes/class-fresh-setup-admin.php:179
+#, php-format
+msgid "Maximum size per zip on this server: %s."
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:188
+msgid "Get your zips:"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:201
+msgid "Zip files"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:203
 msgid "Upload Plugins from Your PC"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:197
+#: includes/class-fresh-setup-admin.php:218
 msgid "Step 2: Clean up demo content"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:198
+#: includes/class-fresh-setup-admin.php:219
 msgid "This is what will be permanently deleted. It does not go to the trash and cannot be undone."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:200
+#: includes/class-fresh-setup-admin.php:221
 msgid "This site does not look like a fresh install: it has more content than WordPress creates by default. Check the list carefully before you continue."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:223
+#: includes/class-fresh-setup-admin.php:244
 #: includes/class-fresh-setup-cleanup.php:152
 msgid "Nothing to remove."
 msgstr ""
 
 #. translators: %s: number of items not listed.
-#: includes/class-fresh-setup-admin.php:229
+#: includes/class-fresh-setup-admin.php:250
 #, php-format
 msgid "and %s more"
 msgstr ""
 
 #. translators: %s: the word to type, DELETE.
-#: includes/class-fresh-setup-admin.php:242
+#: includes/class-fresh-setup-admin.php:263
 #, php-format
 msgid "Type %s to confirm:"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:247
+#: includes/class-fresh-setup-admin.php:268
 msgid "Delete selected content"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:262
-msgid "Installing is not available on this site."
-msgstr ""
-
-#: includes/class-fresh-setup-admin.php:296
-msgid "Nothing was selected."
-msgstr ""
-
-#: includes/class-fresh-setup-admin.php:307
+#: includes/class-fresh-setup-admin.php:278
+#: includes/class-fresh-setup-ajax.php:207
 msgid "You are not allowed to do this."
 msgstr ""
 
 #. translators: %s: the word to type, DELETE.
-#: includes/class-fresh-setup-admin.php:314
+#: includes/class-fresh-setup-admin.php:285
 #, php-format
 msgid "Nothing was deleted: type %s to confirm."
+msgstr ""
+
+#: includes/class-fresh-setup-ajax.php:103
+msgid "Missing slug."
+msgstr ""
+
+#: includes/class-fresh-setup-ajax.php:124
+msgid "You are not allowed to install themes."
+msgstr ""
+
+#: includes/class-fresh-setup-ajax.php:133
+msgid "No file was received. The file may be larger than the server allows."
+msgstr ""
+
+#: includes/class-fresh-setup-ajax.php:168
+msgid "Invalid list."
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/class-fresh-setup-ajax.php:175
+#, php-format
+msgid "Saved %d item as your default list."
+msgid_plural "Saved %d items as your default list."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: version number.
+#: includes/class-fresh-setup-ajax.php:190
+#, php-format
+msgid "Active (version %s)"
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/class-fresh-setup-ajax.php:194
+#, php-format
+msgid "Installed, not active (version %s)"
+msgstr ""
+
+#: includes/class-fresh-setup-ajax.php:196
+msgid "Not installed"
+msgstr ""
+
+#: includes/class-fresh-setup-ajax.php:219
+msgid "WordPress cannot write files directly on this server."
 msgstr ""
 
 #: includes/class-fresh-setup-cleanup.php:42
@@ -212,7 +272,7 @@ msgid "Comments"
 msgstr ""
 
 #: includes/class-fresh-setup-cleanup.php:66
-msgid "Inactive themes (the active theme, its parent and Blocksy are kept)"
+msgid "Inactive themes (the active theme, its parent and themes in your list are kept)"
 msgstr ""
 
 #: includes/class-fresh-setup-cleanup.php:72
@@ -260,8 +320,9 @@ msgid "Could not look up %1$s on WordPress.org: %2$s"
 msgstr ""
 
 #. translators: 1: package name, 2: error message.
+#. translators: 1: file name, 2: error message.
 #: includes/class-fresh-setup-installer.php:116
-#: includes/class-fresh-setup-installer.php:156
+#: includes/class-fresh-setup-installer.php:174
 #, php-format
 msgid "Installing %1$s failed: %2$s"
 msgstr ""
@@ -272,80 +333,80 @@ msgstr ""
 msgid "Installed %s."
 msgstr ""
 
-#. translators: 1: package name, 2: error message.
-#: includes/class-fresh-setup-installer.php:146
+#. translators: 1: file name, 2: error message.
+#: includes/class-fresh-setup-installer.php:154
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
-#. translators: %s: package name.
-#: includes/class-fresh-setup-installer.php:167
+#. translators: %s: file name.
+#: includes/class-fresh-setup-installer.php:161
+#, php-format
+msgid "%s does not look like a WordPress theme or plugin zip."
+msgstr ""
+
+#. translators: %s: theme or plugin name.
+#: includes/class-fresh-setup-installer.php:186
 #, php-format
 msgid "Updated %s from the uploaded zip."
 msgstr ""
 
-#. translators: %s: package name.
-#: includes/class-fresh-setup-installer.php:169
+#. translators: %s: theme or plugin name.
+#: includes/class-fresh-setup-installer.php:188
 #, php-format
 msgid "Installed %s from the uploaded zip."
 msgstr ""
 
-#. translators: 1: plugin name found in the zip, 2: package name.
-#: includes/class-fresh-setup-installer.php:177
-#, php-format
-msgid "The zip contained \"%1$s\", which does not look like %2$s, so it was not activated. Check that you uploaded the right file."
-msgstr ""
-
-#: includes/class-fresh-setup-installer.php:194
+#: includes/class-fresh-setup-installer.php:259
 msgid "The upload failed. Check the server upload size limit."
 msgstr ""
 
-#: includes/class-fresh-setup-installer.php:197
+#: includes/class-fresh-setup-installer.php:262
 msgid "Invalid upload."
 msgstr ""
 
-#: includes/class-fresh-setup-installer.php:200
+#: includes/class-fresh-setup-installer.php:265
 msgid "Please upload a .zip file."
 msgstr ""
 
-#: includes/class-fresh-setup-installer.php:203
+#: includes/class-fresh-setup-installer.php:268
 msgid "The uploaded file is empty."
 msgstr ""
 
-#: includes/class-fresh-setup-installer.php:213
+#: includes/class-fresh-setup-installer.php:278
 msgid "The file is not a valid zip archive."
 msgstr ""
 
-#: includes/class-fresh-setup-installer.php:245
+#: includes/class-fresh-setup-installer.php:310
 msgid "Unknown error."
 msgstr ""
 
-#: includes/class-fresh-setup-installer.php:282
+#: includes/class-fresh-setup-installer.php:347
 msgid "You are not allowed to switch themes."
 msgstr ""
 
 #. translators: %s: theme name.
 #. translators: %s: plugin name.
-#: includes/class-fresh-setup-installer.php:288
-#: includes/class-fresh-setup-installer.php:311
+#: includes/class-fresh-setup-installer.php:353
+#: includes/class-fresh-setup-installer.php:376
 #, php-format
 msgid "Activated %s."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: includes/class-fresh-setup-installer.php:293
+#: includes/class-fresh-setup-installer.php:358
 #, php-format
 msgid "Could not find %s to activate it."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: includes/class-fresh-setup-installer.php:297
+#: includes/class-fresh-setup-installer.php:362
 #, php-format
 msgid "%s is already active."
 msgstr ""
 
 #. translators: 1: plugin name, 2: error message.
-#: includes/class-fresh-setup-installer.php:307
+#: includes/class-fresh-setup-installer.php:372
 #, php-format
 msgid "Activating %1$s failed: %2$s"
 msgstr ""
@@ -376,4 +437,66 @@ msgstr ""
 
 #: includes/class-fresh-setup-updater.php:130
 msgid "Could not rename the downloaded plugin folder."
+msgstr ""
+
+#: assets/admin.js:48
+#, js-format
+msgid "The server answered with an error (HTTP %d). The file may be too large, or the request took too long."
+msgstr ""
+
+#: assets/admin.js:53
+msgid "Something went wrong."
+msgstr ""
+
+#: assets/admin.js:146
+msgid "Searching…"
+msgstr ""
+
+#: assets/admin.js:154
+msgid "Nothing found."
+msgstr ""
+
+#: assets/admin.js:163
+#: assets/admin.js:167
+msgid "In list"
+msgstr ""
+
+#: assets/admin.js:163
+msgid "Add"
+msgstr ""
+
+#: assets/admin.js:175
+#, js-format
+msgid "%s+ active installs"
+msgstr ""
+
+#: assets/admin.js:212
+#: assets/admin.js:270
+msgid "Done. Reload the page to refresh step 2."
+msgstr ""
+
+#: assets/admin.js:217
+msgid "Installing…"
+msgstr ""
+
+#: assets/admin.js:232
+msgid "Failed"
+msgstr ""
+
+#: assets/admin.js:260
+msgid "Choose one or more zip files first."
+msgstr ""
+
+#: assets/admin.js:274
+#, js-format
+msgid "Uploading %s…"
+msgstr ""
+
+#: assets/admin.js:285
+#, js-format
+msgid "Enter the license key for %s:"
+msgstr ""
+
+#: assets/admin.js:290
+msgid "open its License screen"
 msgstr ""
