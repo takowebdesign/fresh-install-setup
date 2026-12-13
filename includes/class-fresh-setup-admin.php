@@ -22,6 +22,7 @@ class Fresh_Setup_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'add_page' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_action( 'admin_post_fresh_setup_cleanup', array( __CLASS__, 'handle_cleanup' ) );
+		add_action( 'admin_post_fresh_setup_settings', array( __CLASS__, 'handle_settings' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( FRESH_SETUP_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
@@ -105,6 +106,7 @@ class Fresh_Setup_Admin {
 
 		self::render_install();
 		self::render_cleanup();
+		self::render_settings();
 
 		echo '</div>';
 	}
@@ -250,6 +252,52 @@ class Fresh_Setup_Admin {
 			<?php submit_button( __( 'Delete selected content', 'fresh-install-setup' ), 'delete', 'fresh_setup_cleanup_submit', false ); ?>
 		</form>
 		<?php
+	}
+
+	/**
+	 * Step 3: site settings.
+	 */
+	private static function render_settings() {
+		?>
+		<h2 style="margin-top:2em"><?php esc_html_e( 'Step 3: Site settings', 'fresh-install-setup' ); ?></h2>
+		<p><?php esc_html_e( 'These change normal WordPress settings, so they stay after you remove this plugin and can be changed back under Settings.', 'fresh-install-setup' ); ?></p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="fresh_setup_settings" />
+			<?php wp_nonce_field( 'fresh_setup_settings', 'fresh_setup_settings_nonce' ); ?>
+			<table class="widefat striped" style="max-width:960px">
+				<tbody>
+				<?php foreach ( Fresh_Setup_Settings::items() as $id => $item ) : ?>
+					<tr>
+						<td style="width:60%">
+							<label>
+								<input type="checkbox" name="fresh_setup_settings[]" value="<?php echo esc_attr( $id ); ?>" <?php checked( $item['checked'] && ! $item['done'] ); ?> />
+								<strong><?php echo esc_html( $item['label'] ); ?></strong>
+							</label>
+						</td>
+						<td>
+							<?php echo $item['done'] ? '<strong>' . esc_html__( 'Already set.', 'fresh-install-setup' ) . '</strong> ' : ''; ?>
+							<?php echo esc_html( $item['help'] ); ?>
+						</td>
+					</tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+			<p><?php submit_button( __( 'Apply selected settings', 'fresh-install-setup' ), 'primary', 'fresh_setup_settings_submit', false ); ?></p>
+		</form>
+		<?php
+	}
+
+	/**
+	 * Handles the settings form.
+	 */
+	public static function handle_settings() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'fresh-install-setup' ), 403 );
+		}
+		check_admin_referer( 'fresh_setup_settings', 'fresh_setup_settings_nonce' );
+
+		$selected = isset( $_POST['fresh_setup_settings'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['fresh_setup_settings'] ) ) : array();
+		self::finish( Fresh_Setup_Settings::apply( $selected ) );
 	}
 
 	/**

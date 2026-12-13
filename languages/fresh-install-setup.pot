@@ -2,23 +2,23 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fresh Install Setup 0.5.1\n"
+"Project-Id-Version: Fresh Install Setup 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fresh-install-setup\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T09:35:58+00:00\n"
+"POT-Creation-Date: 2026-12-13T09:45:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: fresh-install-setup\n"
 
 #. Plugin Name of the plugin
 #: fresh-install-setup.php
-#: includes/class-fresh-setup-admin.php:62
 #: includes/class-fresh-setup-admin.php:63
-#: includes/class-fresh-setup-admin.php:91
+#: includes/class-fresh-setup-admin.php:64
+#: includes/class-fresh-setup-admin.php:92
 msgid "Fresh Install Setup"
 msgstr ""
 
@@ -42,167 +42,184 @@ msgstr ""
 msgid "https://takowebdesign.fi/"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:78
+#: includes/class-fresh-setup-admin.php:79
 msgid "Open setup"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:87
+#: includes/class-fresh-setup-admin.php:88
 msgid "You are not allowed to use this screen."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:96
-#: includes/class-fresh-setup-admin.php:271
+#: includes/class-fresh-setup-admin.php:97
+#: includes/class-fresh-setup-admin.php:319
 #: includes/class-fresh-setup-ajax.php:210
 msgid "Multisite networks are not supported yet."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:101
+#: includes/class-fresh-setup-admin.php:102
 msgid "WordPress cannot write files directly on this server (it asks for FTP details). Installing and deleting themes and plugins is disabled."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:104
+#: includes/class-fresh-setup-admin.php:105
 msgid "Run step 1 first, so that your theme is installed and active before step 2 removes the other themes."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:118
+#: includes/class-fresh-setup-admin.php:120
 msgid "Step 1: Install themes and plugins"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:120
+#: includes/class-fresh-setup-admin.php:122
 msgid "You are not allowed to install themes and plugins."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:126
+#: includes/class-fresh-setup-admin.php:128
 msgid "From WordPress.org"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:127
+#: includes/class-fresh-setup-admin.php:129
 msgid "Search for plugins or themes and add them to the list. Items install one at a time, so the list can be as long as you like. Save the list to have it ready next time."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:130
+#: includes/class-fresh-setup-admin.php:132
 msgid "Search for"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:132
+#: includes/class-fresh-setup-admin.php:134
 msgid "Plugins"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:133
+#: includes/class-fresh-setup-admin.php:135
 msgid "Themes"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:135
-#: includes/class-fresh-setup-admin.php:136
+#: includes/class-fresh-setup-admin.php:137
+#: includes/class-fresh-setup-admin.php:138
 msgid "Search WordPress.org"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:137
+#: includes/class-fresh-setup-admin.php:139
 msgid "Search"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:144
+#: includes/class-fresh-setup-admin.php:146
 msgid "Name"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:145
+#: includes/class-fresh-setup-admin.php:147
 msgid "Type"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:146
+#: includes/class-fresh-setup-admin.php:148
 msgid "Status"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:147
-#: includes/class-fresh-setup-admin.php:157
+#: includes/class-fresh-setup-admin.php:149
+#: includes/class-fresh-setup-admin.php:159
 #: assets/admin.js:119
 msgid "Remove"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:155
+#: includes/class-fresh-setup-admin.php:157
 #: assets/admin.js:109
 msgid "Theme"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:155
+#: includes/class-fresh-setup-admin.php:157
 #: assets/admin.js:109
 msgid "Plugin"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:166
+#: includes/class-fresh-setup-admin.php:168
 msgid "Activate after installing (an installed theme becomes the active theme)"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:170
+#: includes/class-fresh-setup-admin.php:172
 msgid "Install list from WordPress.org"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:171
+#: includes/class-fresh-setup-admin.php:173
 msgid "Save as my default list"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:174
+#: includes/class-fresh-setup-admin.php:176
 msgid "From your PC"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:176
+#: includes/class-fresh-setup-admin.php:178
 msgid "Choose one or more theme or plugin zips, for example the Pro versions you bought. Each zip is installed on its own. Uploading a newer zip of an installed plugin updates it."
 msgstr ""
 
 #. translators: %s: maximum upload size, e.g. 64 MB.
-#: includes/class-fresh-setup-admin.php:179
+#: includes/class-fresh-setup-admin.php:181
 #, php-format
 msgid "Maximum size per zip on this server: %s."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:183
+#: includes/class-fresh-setup-admin.php:185
 msgid "Zip files"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:185
+#: includes/class-fresh-setup-admin.php:187
 msgid "Upload Plugins from Your PC"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:200
+#: includes/class-fresh-setup-admin.php:202
 msgid "Step 2: Clean up demo content"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:201
+#: includes/class-fresh-setup-admin.php:203
 msgid "This is what will be permanently deleted. It does not go to the trash and cannot be undone."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:203
+#: includes/class-fresh-setup-admin.php:205
 msgid "This site does not look like a fresh install: it has more content than WordPress creates by default. Check the list carefully before you continue."
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:226
+#: includes/class-fresh-setup-admin.php:228
 #: includes/class-fresh-setup-cleanup.php:152
 msgid "Nothing to remove."
 msgstr ""
 
 #. translators: %s: number of items not listed.
-#: includes/class-fresh-setup-admin.php:232
+#: includes/class-fresh-setup-admin.php:234
 #, php-format
 msgid "and %s more"
 msgstr ""
 
 #. translators: %s: the word to type, DELETE.
-#: includes/class-fresh-setup-admin.php:245
+#: includes/class-fresh-setup-admin.php:247
 #, php-format
 msgid "Type %s to confirm:"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:250
+#: includes/class-fresh-setup-admin.php:252
 msgid "Delete selected content"
 msgstr ""
 
-#: includes/class-fresh-setup-admin.php:260
+#: includes/class-fresh-setup-admin.php:262
+msgid "Step 3: Site settings"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:263
+msgid "These change normal WordPress settings, so they stay after you remove this plugin and can be changed back under Settings."
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:278
+msgid "Already set."
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:285
+msgid "Apply selected settings"
+msgstr ""
+
+#: includes/class-fresh-setup-admin.php:295
+#: includes/class-fresh-setup-admin.php:308
 #: includes/class-fresh-setup-ajax.php:207
 msgid "You are not allowed to do this."
 msgstr ""
 
 #. translators: %s: the word to type, DELETE.
-#: includes/class-fresh-setup-admin.php:267
+#: includes/class-fresh-setup-admin.php:315
 #, php-format
 msgid "Nothing was deleted: type %s to confirm."
 msgstr ""
@@ -405,6 +422,77 @@ msgstr ""
 #: includes/class-fresh-setup-installer.php:372
 #, php-format
 msgid "Activating %1$s failed: %2$s"
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:26
+msgid "Turn off comments, pingbacks and trackbacks on new posts and pages"
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:27
+msgid "Settings > Discussion."
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:32
+msgid "Close comments on existing posts and pages"
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:33
+msgid "Every post, page and media item."
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:38
+msgid "Turn off avatars (Gravatar)"
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:39
+msgid "Settings > Discussion. Also stops requests to gravatar.com in the admin."
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:44
+msgid "Use post name permalinks (/sample-post/)"
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:45
+msgid "Settings > Permalinks."
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:50
+msgid "Clear the default tagline"
+msgstr ""
+
+#. translators: %s: current tagline.
+#: includes/class-fresh-setup-settings.php:52
+msgid "Settings > General."
+msgstr ""
+
+#. translators: %s: current tagline.
+#: includes/class-fresh-setup-settings.php:52
+#, php-format
+msgid "Now: \"%s\"."
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:57
+msgid "Ask search engines not to index the site while you build it"
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:58
+msgid "Settings > Reading. Remember to turn this off at launch."
+msgstr ""
+
+#. translators: %s: setting name.
+#: includes/class-fresh-setup-settings.php:89
+#, php-format
+msgid "Done: %s."
+msgstr ""
+
+#. translators: %s: setting name.
+#: includes/class-fresh-setup-settings.php:92
+#, php-format
+msgid "Could not apply: %s."
+msgstr ""
+
+#: includes/class-fresh-setup-settings.php:97
+msgid "Nothing was selected."
 msgstr ""
 
 #: includes/class-fresh-setup-updater.php:49
