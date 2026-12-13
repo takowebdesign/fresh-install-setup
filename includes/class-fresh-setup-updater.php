@@ -157,7 +157,27 @@ class Fresh_Setup_Updater {
 			'version' => $release['version'],
 			'url'     => $release['url'],
 			'package' => $release['package'],
+			'icons'   => self::icons(),
 		);
+	}
+
+	/**
+	 * Plugin icons shown on the Updates and Plugins screens.
+	 *
+	 * @return array
+	 */
+	public static function icons() {
+		$icons = array(
+			'1x' => plugins_url( 'assets/images/icon-128x128.png', FRESH_SETUP_FILE ),
+			'2x' => plugins_url( 'assets/images/icon-256x256.png', FRESH_SETUP_FILE ),
+		);
+
+		/**
+		 * Filters the plugin icons used in update data.
+		 *
+		 * @param array $icons Icon URLs keyed by 1x and 2x.
+		 */
+		return (array) apply_filters( 'fresh_setup_icons', $icons );
 	}
 
 	/**
