@@ -179,24 +179,6 @@ class Fresh_Setup_Admin {
 				printf( esc_html__( 'Maximum size per zip on this server: %s.', 'fresh-install-setup' ), esc_html( size_format( wp_max_upload_size() ) ) );
 				?>
 			</p>
-			<?php
-			$links = array();
-			foreach ( Fresh_Setup_Packages::known_products() as $product ) {
-				$links[] = '<a href="' . esc_url( $product['zip'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $product['label'] ) . '</a>';
-			}
-			if ( $links ) {
-				echo '<p>' . esc_html__( 'Get your zips:', 'fresh-install-setup' ) . ' ' . wp_kses(
-					implode( ' · ', $links ),
-					array(
-						'a' => array(
-							'href'   => true,
-							'target' => true,
-							'rel'    => true,
-						),
-					)
-				) . '</p>';
-			}
-			?>
 			<p>
 				<label class="screen-reader-text" for="fresh-setup-files"><?php esc_html_e( 'Zip files', 'fresh-install-setup' ); ?></label>
 				<input type="file" id="fresh-setup-files" accept=".zip,application/zip" multiple="multiple" />

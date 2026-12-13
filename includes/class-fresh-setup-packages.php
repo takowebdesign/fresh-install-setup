@@ -143,32 +143,28 @@ class Fresh_Setup_Packages {
 	}
 
 	/**
-	 * Paid products: where to download the zip, and where to enter the license after installing.
+	 * Paid products whose License screen is linked after an upload installs them.
 	 *
 	 * Keyed by the exact "Plugin Name" header. A license URL is relative to wp-admin/.
 	 *
-	 * @return array<string, array{label: string, zip: string, license: string}>
+	 * @return array<string, array{label: string, license: string}>
 	 */
 	public static function known_products() {
 		$products = array(
 			'ACPT'         => array(
 				'label'   => 'ACPT Pro',
-				'zip'     => 'https://acpt.io/',
 				'license' => '',
 			),
 			'SEOPress PRO' => array(
 				'label'   => 'SEOPress PRO',
-				'zip'     => 'https://www.seopress.org/account/',
 				'license' => 'admin.php?page=seopress-license',
 			),
 			'Novamira'     => array(
 				'label'   => 'Novamira',
-				'zip'     => 'https://novamira.ai/download/',
 				'license' => '',
 			),
 			'Novamira Pro' => array(
 				'label'   => 'Novamira Pro',
-				'zip'     => 'https://novamira.ai/pro/',
 				'license' => '',
 			),
 		);

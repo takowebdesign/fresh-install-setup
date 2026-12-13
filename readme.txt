@@ -4,7 +4,7 @@ Tags: setup, cleanup, starter, blocksy
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Step 2 shows exactly what will be deleted, then permanently deletes the selected
 * Inactive themes. The active theme, its parent theme and themes in your list are always kept.
 * Optional, off by default: the inactive Hello Dolly and Akismet plugins.
 
-Developers can change the starting list with the `fresh_setup_default_list` filter, the paid-product links with `fresh_setup_known_products`, and the cleanup groups with `fresh_setup_cleanup_plan`.
+Developers can change the starting list with the `fresh_setup_default_list` filter, the License-screen links with `fresh_setup_known_products`, and the cleanup groups with `fresh_setup_cleanup_plan`.
 
 = Security =
 
@@ -39,6 +39,9 @@ Developers can change the starting list with the `fresh_setup_default_list` filt
 The plugin updates from GitHub releases of takowebdesign/fresh-install-setup through the WordPress "Update URI" header, so updates show on Dashboard > Updates. The "Check for updates" link in the plugin's row on the Plugins screen checks right away. Publishing a release with a version tag (v1.2.3) is enough; attaching a zip is optional.
 
 == Changelog ==
+
+= 0.5.1 =
+* Removed the fixed "Get your zips" links, since the paid plugins vary from site to site.
 
 = 0.5.0 =
 * Search WordPress.org for any plugin or theme and build your own install list; save it as your default.
